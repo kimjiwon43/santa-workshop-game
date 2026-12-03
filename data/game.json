@@ -1,0 +1,153 @@
+{
+  "_comment": "implements SPEC-001/002/003. 수치·콘텐츠는 코드에 두지 않고 여기에 둔다.",
+  "levels": [
+    { "lv": 1, "xp": 0 }, { "lv": 2, "xp": 100 }, { "lv": 3, "xp": 260 },
+    { "lv": 4, "xp": 480 }, { "lv": 5, "xp": 760 }, { "lv": 6, "xp": 1100 }
+  ],
+  "xp": { "perOrder": 20, "accuracyMax": 20, "wrap": { "perfect": 8, "good": 4, "ok": 0 }, "deliver": { "perfect": 12, "good": 7, "ok": 3, "fail": 0 } },
+  "coins": { "deliver": { "perfect": 12, "good": 8, "ok": 4, "fail": 0 }, "wrap": { "perfect": 4, "good": 2, "ok": 0 }, "diffMult": { "1": 1, "2": 1.3, "3": 1.6, "4": 2, "5": 2.5 } },
+  "perks": {
+    "1": { "reindeer": 1, "prod": 1.0, "snackCd": 32, "snackDur": 22, "cookies": 2, "drain": 1.0, "hints": 1, "assist": 0, "text": "시작! 요정 3명, 순록 루비와 함께 출발해요." },
+    "2": { "reindeer": 2, "prod": 1.0, "snackCd": 32, "snackDur": 22, "cookies": 3, "drain": 1.0, "hints": 2, "assist": 0, "text": "페인트·기계 요정 합류 · 순록 '눈송' 합류 · 🛍 마법 상점 오픈 · 힌트 +1" },
+    "3": { "reindeer": 3, "prod": 1.1, "snackCd": 26, "snackDur": 25, "cookies": 3, "drain": 0.9, "hints": 2, "assist": 1, "text": "검수 요정 합류 · 순록 '도토리' 합류 · 공방 속도 +10% · 간식 쿨다운↓ · 썰매 길잡이 보조 Lv.1" },
+    "4": { "reindeer": 3, "prod": 1.2, "snackCd": 22, "snackDur": 30, "cookies": 4, "drain": 0.75, "hints": 3, "assist": 2, "text": "공방 속도 +20% · 요정 체력 소모↓ · 간식 효과 시간↑ · 힌트 +1 · 길잡이 보조 Lv.2" },
+    "5": { "reindeer": 4, "prod": 1.35, "snackCd": 18, "snackDur": 32, "cookies": 4, "drain": 0.6, "hints": 4, "assist": 3, "text": "순록 '별이' 합류(4마리!) · 공방 속도 +35% · 체력 소모 대폭↓ · 길잡이 보조 Lv.3" },
+    "6": { "reindeer": 4, "prod": 1.5, "snackCd": 15, "snackDur": 36, "cookies": 5, "drain": 0.5, "hints": 4, "assist": 3, "text": "전설의 산타! 공방 속도 +50% · 간식 쿨다운 최소 (시안의 끝)" }
+  },
+  "santas": [
+    { "name": "포슬 할아버지", "img": "santa_0", "h": 190, "tag": "전형적인 산타", "desc": "하얀 수염과 빨간 옷의 다정한 할아버지 산타예요." },
+    { "name": "포근", "img": "santa_1", "h": 185, "tag": "느긋한 산타", "desc": "포근한 니트와 느긋한 미소의 산타예요." },
+    { "name": "단단", "img": "santa_2", "h": 188, "tag": "공방장 산타", "desc": "튼튼한 앞치마를 두른 믿음직한 산타예요." },
+    { "name": "반짝", "img": "santa_3", "h": 186, "tag": "모험가 산타", "desc": "별 장식 망토를 두른 활발한 산타예요." },
+    { "name": "눈꽃", "img": "santa_4", "h": 187, "tag": "고요한 산타", "desc": "은빛 눈꽃 장식의 조용한 산타예요." },
+    { "name": "달콤", "img": "santa_5", "h": 185, "tag": "간식 산타", "desc": "쿠키 냄새가 솔솔 나는 달콤한 산타예요." }
+  ],
+  "shapeText": { "long": "길쭉한", "round": "동글동글한", "flat": "납작한", "cube": "네모난" },
+  "staffUnlock": { "wood": 1, "sew": 1, "wrap": 1, "paint": 2, "mech": 2, "check": 3 },
+  "reindeer": [
+    { "id": "ruby", "name": "루비", "img": "ruby" },
+    { "id": "snow", "name": "눈송", "img": "reindeer_snow" },
+    { "id": "acorn", "name": "도토리", "img": "reindeer_acorn" },
+    { "id": "star", "name": "별이", "img": "reindeer_star" }
+  ],
+  "stations": {
+    "wood":  { "name": "목공대",  "icon": "🪚", "job": "목공 요정",  "time": 9 },
+    "sew":   { "name": "재봉대",  "icon": "🧵", "job": "재봉 요정",  "time": 9 },
+    "mech":  { "name": "기계대",  "icon": "⚙️", "job": "기계 요정",  "time": 11 },
+    "paint": { "name": "페인트대", "icon": "🎨", "job": "페인트 요정", "time": 8 },
+    "wrap":  { "name": "포장대",  "icon": "🎀", "job": "포장 요정",  "time": 7 },
+    "check": { "name": "검수대",  "icon": "🔍", "job": "검수 요정",  "time": 5 }
+  },
+  "efficiency": { "match": 1.5, "mismatch": 0.8, "santa": 0.7, "snack": 1.2, "cheer": 1.5, "tiredBelow": 0.25, "tired": 0.6 },
+  "stamina": { "drainSec": 50, "idleRegen": 0.025, "restRegen": 0.07, "collapseRecover": 0.4, "cookie": 0.5, "groupSnack": 0.5, "cookieRestock": 18 },
+  "wrapGame": {
+    "boxes":   [ { "id": "round", "name": "둥근 상자", "icon": "🟤" }, { "id": "long", "name": "긴 상자", "icon": "📏" }, { "id": "flat", "name": "납작한 상자", "icon": "📘" }, { "id": "cube", "name": "네모 상자", "icon": "🟧" } ],
+    "papers":  [ { "id": "red", "name": "빨강", "color": "#d9423f" }, { "id": "green", "name": "초록", "color": "#3f8a5a" }, { "id": "blue", "name": "파랑", "color": "#4a6fd0" }, { "id": "pink", "name": "분홍", "color": "#f08fb4" }, { "id": "yellow", "name": "노랑", "color": "#f2c344" }, { "id": "purple", "name": "보라", "color": "#9b62c8" } ],
+    "ribbons": [ { "id": "gold", "name": "금색", "color": "#f1c24a" }, { "id": "silver", "name": "은색", "color": "#cfd6e4" }, { "id": "red", "name": "빨강", "color": "#c8323c" }, { "id": "white", "name": "하양", "color": "#ffffff" } ],
+    "stickers":[ { "id": "star", "name": "별", "emoji": "⭐" }, { "id": "heart", "name": "하트", "emoji": "💗" }, { "id": "cat", "name": "고양이", "emoji": "🐱" }, { "id": "tree", "name": "트리", "emoji": "🎄" }, { "id": "snow", "name": "눈꽃", "emoji": "❄️" } ]
+  },
+  "recipes": {
+    "train": { "name": "나무 기차", "emoji": "🚂", "box": "long", "steps": ["wood", "paint", "wrap"] },
+    "bear":  { "name": "곰 인형", "emoji": "🧸", "box": "round", "steps": ["sew", "wrap"] },
+    "robot": { "name": "태엽 로봇", "emoji": "🤖", "box": "cube", "steps": ["mech", "paint", "wrap", "check"] },
+    "book":  { "name": "그림책", "emoji": "📖", "box": "flat", "steps": ["paint", "wrap"] },
+    "sled":  { "name": "썰매 장난감", "emoji": "🛷", "box": "long", "steps": ["wood", "paint", "wrap"] },
+    "board": { "name": "보드게임", "emoji": "🎲", "box": "flat", "steps": ["wood", "paint", "wrap"] },
+    "skates":{ "name": "스케이트", "emoji": "⛸️", "box": "cube", "steps": ["mech", "wrap", "check"] },
+    "scarf": { "name": "털목도리", "emoji": "🧣", "box": "round", "steps": ["sew", "wrap"] },
+    "music": { "name": "오르골", "emoji": "🎶", "box": "cube", "steps": ["mech", "paint", "wrap"] },
+    "car":   { "name": "장난감 자동차", "emoji": "🚗", "box": "cube", "steps": ["mech", "paint", "wrap"] },
+    "plane": { "name": "종이 비행기", "emoji": "✈️", "box": "long", "steps": ["wood", "mech", "paint", "wrap"] },
+    "star":  { "name": "반성의 작은 별", "emoji": "⭐", "box": "round", "steps": ["paint", "wrap"] }
+  },
+  "items": [
+    { "id": "sock",      "name": "소리 죽이는 양말", "emoji": "🧦", "price": 30, "key": "1", "use": "stealth", "desc": "이번 집에서 발소리와 삐걱 소리가 나지 않아요." },
+    { "id": "dust",      "name": "꿀잠 가루",       "emoji": "💤", "price": 40, "key": "2", "use": "stealth", "desc": "아이의 소음 게이지를 0으로 되돌리고 8초간 깊이 재워요." },
+    { "id": "cloak",     "name": "투명 망토",       "emoji": "🫥", "price": 60, "key": "3", "use": "stealth", "desc": "10초간 부모님 눈에 보이지 않아요." },
+    { "id": "hourglass", "name": "시간 정지 모래시계", "emoji": "⏳", "price": 50, "key": "4", "use": "stealth", "desc": "부모님을 8초간 멈추고 새벽 타이머를 늦춰요." },
+    { "id": "bone",      "name": "달콤 뼈다귀",     "emoji": "🦴", "price": 35, "key": "6", "use": "stealth", "desc": "강아지의 관심을 끌어 9초간 뼈다귀만 핥게 해요." },
+    { "id": "shield",    "name": "눈보라 방패",     "emoji": "🛡️", "price": 40, "key": "5", "use": "flight", "desc": "비행 중 장애물 한 번을 막아줘요(자동 사용)." }
+  ],
+  "difficulty": {
+    "1": { "label": "1단계", "title": "잠든 아이", "stars": 1, "brief": "아이가 깨지 않게 살금살금! 삐걱 판자를 조심해요.", "parents": 0, "diners": 0, "guest": 0, "dog": 0, "creaks": 2, "noiseRate": 0.7, "timer": 0, "place": 1.1, "flightGap": 1.3, "cone": 0, "pspeed": 0, "obstacles": ["cloud", "cloud", "goose"] },
+    "2": { "label": "2단계", "title": "부모님 시찰", "stars": 2, "brief": "부모님이 거실을 순찰해요. 손전등을 피해 숨을 곳(C)을 써요.", "parents": 1, "diners": 0, "guest": 0, "dog": 0, "creaks": 3, "noiseRate": 1.0, "timer": 0, "place": 1.3, "flightGap": 1.1, "cone": 260, "pspeed": 65, "obstacles": ["cloud", "cloud", "goose", "balloon"] },
+    "3": { "label": "3단계", "title": "단란한 저녁 식사", "stars": 3, "brief": "가족이 식탁에서 식사 중! 가끔 거실로 나왔다 들어가요. 그 틈에 선물을 놓아요.", "parents": 0, "diners": 2, "dinerSit": [5, 9], "dinerLook": 3.2, "guest": 0, "dog": 0, "creaks": 3, "noiseRate": 0.95, "timer": 75, "place": 1.4, "flightGap": 0.95, "cone": 250, "pspeed": 70, "obstacles": ["cloud", "goose", "balloon", "balloon"] },
+    "4": { "label": "4단계", "title": "깜짝 손님", "stars": 4, "brief": "곧 초인종이 울려요! 부모님이 현관으로 간 사이가 기회, 하지만 손님이 거실을 돌아다녀요.", "parents": 1, "diners": 0, "guest": 1, "guestAt": 12, "doorHold": 5, "creaks": 4, "noiseRate": 1.1, "timer": 80, "place": 1.5, "flightGap": 0.8, "cone": 270, "pspeed": 78, "obstacles": ["cloud", "goose", "balloon", "comet"], "dog": 0 },
+    "5": { "label": "5단계", "title": "멍멍이 경비대", "stars": 5, "brief": "강아지가 있어요! 가까이서 소리를 내면 짖어요. 🦴 뼈다귀로 달랠 수 있어요.", "parents": 1, "diners": 0, "guest": 1, "guestAt": 18, "doorHold": 4, "dog": 1, "creaks": 5, "noiseRate": 1.25, "timer": 85, "place": 1.7, "flightGap": 0.65, "cone": 280, "pspeed": 88, "obstacles": ["cloud", "goose", "balloon", "comet", "comet"] }
+  },
+  "dog": { "sleep": [9, 14], "wake": [7, 10], "hearSleep": 125, "hearWake": 230, "alertRate": 0.9, "speed": 135, "distract": 9, "barkNoise": 42, "cool": 7, "callParents": 4 },
+  "diffMix": { "1": [1, 1, 2], "2": [1, 2, 2, 3], "3": [2, 3, 3, 4], "4": [3, 4, 4, 5], "5": [4, 5, 5, 3] },
+  "gift": { "matchMult": 1.0, "mismatchMult": 0.5 },
+  "slack": { "moraleDrainSec": 70, "lowStaminaMult": 1.6, "threshold": 0.4, "chancePerSec": 0.22, "duration": [7, 11], "recoverTo": 0.6, "cookieMorale": 0.4, "snackMorale": 0.5, "talk": 0.35, "talkCd": 12, "idleRegen": 0.012 },
+  "wages": { "max": 5, "cost": [15, 25, 40, 60, 85], "speed": 0.08, "moraleDrain": 0.12, "moraleBoost": 0.35 },
+  "flight": { "countdown": 2, "speed": 235, "segment": 3800, "hitInvuln": 1.2, "brake": 0.55, "boost": 1.55, "boostCoinAt": 1.25, "sxShift": 150 },
+  "regions": [
+    { "id": "s1", "stage": 1, "name": "눈꽃 언덕 마을", "tag": "아늑한 시작 마을", "night": "img/r3d/stage1_night.png", "day": "img/r3d/stage1_day.png",
+      "fire": [770, 565], "walk": { "rect": [60, 470, 1480, 815], "blocks": [[770, 575, 150, 48]] }, "start": [560, 760],
+      "windows": [[165, 250], [30, 390], [220, 380], [440, 215], [335, 230], [700, 265], [780, 265], [630, 330], [790, 330], [1160, 275], [1440, 225], [1160, 345]],
+      "lamps": [[115, 310], [120, 590], [535, 285], [870, 290], [1040, 300], [1445, 430], [1440, 540]], "tree": [1290, 300],
+      "npcs": [ { "img": "ruby", "x": 560, "y": 640, "h": 135, "name": "루비", "say": "내 코가 밤길을 환하게 밝혀줄게요! ✨" }, { "img": "owl", "x": 395, "y": 490, "h": 105, "name": "부엉이 호호", "say": "편지 속 사연이 이상하면 저에게 물어봐요 🦉 (힌트 횟수가 있어요)" }, { "img": "snowman", "x": 1010, "y": 610, "h": 130, "name": "몽글이", "say": "모닥불 앞에서 핫초코 한 잔 어때요? ☕" }, { "img": "gingerbread", "x": 690, "y": 480, "h": 105, "name": "진저브레드", "say": "간식 시간엔 쿠키를 구워 올게요 🍪" }, { "img": "elf_wood", "x": 1130, "y": 490, "h": 115, "name": "목공 요정", "say": "나무 기차는 제게 맡기세요! 🔨" }, { "img": "elf_sew", "x": 880, "y": 480, "h": 115, "name": "재봉 요정", "say": "곰 인형에 솜을 가득 넣는 중이에요 🧸" } ],
+      "letters": [
+        { "id": 1, "name": "민지", "wish": "bear", "record": ["동생에게 간식을 나눠줌 💚", "양치질을 잘함 💚"], "story": "산타님! 곰 인형이 있으면 동생이랑 같이 잘 수 있어요.", "nice": true, "x": 420, "y": 660 },
+        { "id": 2, "name": "도윤", "wish": "robot", "record": ["숙제를 3번 빼먹음 💢", "엄마에게 큰소리침 💢"], "story": "로봇이 생기면 숙제도 시킬 거예요! 히히.", "nice": false, "x": 960, "y": 740 },
+        { "id": 3, "name": "하늘", "wish": "book", "record": ["길 잃은 고양이를 집에 데려다줌 💚"], "story": "그림책 속 고양이처럼, 길 잃은 친구들을 돕고 싶어요.", "nice": true, "x": 640, "y": 730 },
+        { "id": 4, "name": "서준", "wish": "car", "record": ["친구의 모자를 숨김 💢", "수업 시간에 속닥속닥 💢"], "story": "산타님… 저 사실 모자를 일부러 숨겼어요. 미안해요.", "hint": "호호: 서준이는 친구 생일 깜짝 파티 때 쓰려고 모자를 빌려 갔어요. 말 못 한 게 미안해서 편지에 쓴 거예요!", "twist": "hidden-good", "nice": true, "x": 1130, "y": 650 },
+        { "id": 5, "name": "아리", "wish": "sled", "record": ["눈싸움에서 반칙을 함 💢", "친구를 밀고 사과 안 함 💢"], "story": "썰매만 있으면 항상 1등이에요. 반칙해도 몰라요!", "nice": false, "x": 770, "y": 785 },
+        { "id": 6, "name": "로아", "wish": "board", "record": ["할머니 장바구니를 들어드림 💚"], "story": "보드게임으로 온 가족이 둘러앉으면 좋겠어요.", "nice": true, "x": 1270, "y": 580 },
+        { "id": 7, "name": "은우", "wish": "scarf", "record": ["폐지 줍는 할머니를 도와드림 💚", "이웃집 눈을 치움 💚"], "story": "저 요즘 착한 일 엄청 했어요! 칭찬 많이 받았어요!", "hint": "호호: 할머니를 도와준 건 맞는데, 그 틈에 할머니 호주머니의 사탕을 몰래 꺼내 먹었대요…", "twist": "hidden-bad", "nice": false, "x": 300, "y": 560 }
+      ] },
+    { "id": "s2", "stage": 2, "name": "반짝 크리스마스 마켓", "tag": "캐럴과 회전목마의 광장", "night": "img/r3d/stage2_night.png", "day": "img/r3d/stage2_day.png",
+      "fire": [770, 575], "walk": { "rect": [250, 480, 1290, 815], "blocks": [[770, 585, 145, 48]] }, "start": [560, 760],
+      "windows": [[60, 130], [260, 115], [380, 115], [1360, 130], [1250, 190], [600, 235], [930, 270]], "lamps": [[140, 215], [1500, 160], [1250, 215], [240, 780], [1300, 770], [580, 225], [1000, 185], [315, 225]], "tree": [1150, 190], "carousel": [775, 200],
+      "npcs": [ { "img": "ruby", "x": 560, "y": 650, "h": 135, "name": "루비", "say": "회전목마 옆은 반짝반짝 냄새가 나요 ✨" }, { "img": "owl", "x": 380, "y": 530, "h": 105, "name": "부엉이 호호", "say": "시장 소문은 제가 다 알아요 🦉" }, { "img": "snowman", "x": 1000, "y": 620, "h": 130, "name": "몽글이", "say": "시나몬 쿠키를 샀어요! 한 입 줄까요? 🍪" }, { "img": "gingerbread", "x": 650, "y": 500, "h": 105, "name": "진저브레드", "say": "저기 쿠키 가게 아저씨가 제 친척이에요 😆" }, { "img": "elf_wood", "x": 900, "y": 500, "h": 115, "name": "목공 요정", "say": "나무 장난감 가판대가 제일 예뻐요 🔨" }, { "img": "elf_paint", "x": 1120, "y": 500, "h": 115, "name": "페인트 요정", "say": "장식 볼에 그림을 그려주고 있어요 🎨" } ],
+      "letters": [
+        { "id": 21, "name": "하윤", "wish": "music", "record": ["마켓에서 길 잃은 아이의 손을 잡아줌 💚"], "story": "오르골 소리가 들리면 마음이 따뜻해져요.", "nice": true, "x": 440, "y": 650 },
+        { "id": 22, "name": "지후", "wish": "skates", "record": ["줄을 새치기함 💢", "쿠키 가게에서 시식만 5번 💢"], "story": "스케이트로 마켓을 휙 한 바퀴 돌고 싶어요!", "nice": false, "x": 640, "y": 740 },
+        { "id": 23, "name": "채원", "wish": "scarf", "record": ["가게 진열대를 쓰러뜨림 💢", "상인 아저씨가 화를 내심 💢"], "story": "산타님… 저 큰 잘못을 했어요. 용서받을 수 있을까요?", "hint": "호호: 채원이는 달려오는 수레에서 동생을 밀어내다가 진열대가 쓰러진 거예요. 변상하려고 한 달째 용돈을 모으는 중이래요.", "twist": "hidden-good", "nice": true, "x": 900, "y": 745 },
+        { "id": 24, "name": "도현", "wish": "robot", "record": ["마켓 청소를 자원함 💚", "상인 아저씨께 인사를 잘함 💚"], "story": "전 늘 모범생이에요! 선물 받을 자격 있어요.", "hint": "호호: 도현이는 봉사 점수를 받으려고 친구가 한 청소까지 자기 이름으로 적었대요.", "twist": "hidden-bad", "nice": false, "x": 1050, "y": 665 },
+        { "id": 25, "name": "서윤", "wish": "book", "record": ["도서 나눔 부스에 책을 기부함 💚"], "story": "읽은 책을 나누면 두 배로 기쁘대요.", "nice": true, "x": 1180, "y": 585 },
+        { "id": 26, "name": "시우", "wish": "train", "record": ["동생 장난감을 숨김 💢", "거짓말을 세 번 함 💢"], "story": "기차를 받으면 동생이랑 안 놀아도 돼요.", "nice": false, "x": 340, "y": 590 },
+        { "id": 27, "name": "예린", "wish": "sled", "record": ["달리기 시합에서 일부러 꼴찌를 함 💢", "친구들이 이상하다고 함 💢"], "story": "산타님… 제가 꼴찌였어요. 그래도 괜찮을까요?", "hint": "호호: 예린이는 다리가 아픈 친구가 끝까지 달릴 수 있게 속도를 맞춰 일부러 꼴찌로 들어간 거예요.", "twist": "hidden-good", "nice": true, "x": 770, "y": 790 }
+      ] },
+    { "id": "s3", "stage": 3, "name": "별빛 트리 광장", "tag": "거대한 트리와 빙판", "night": "img/r3d/stage3_night.png", "day": "img/r3d/stage3_day.png",
+      "fire": [725, 555], "walk": { "rect": [60, 460, 1440, 815], "blocks": [[725, 565, 140, 46], [1290, 545, 270, 95]] }, "start": [520, 760],
+      "windows": [[20, 160], [140, 280], [1520, 200], [1450, 260], [60, 400]], "lamps": [[260, 305], [330, 310], [485, 340], [1020, 320], [1320, 330], [90, 390], [1505, 460]], "tree": [730, 250],
+      "npcs": [ { "img": "ruby", "x": 540, "y": 640, "h": 135, "name": "루비", "say": "저 큰 트리 꼭대기 별이 제 코보다 밝아요! ⭐" }, { "img": "owl", "x": 200, "y": 480, "h": 105, "name": "부엉이 호호", "say": "빙판 위 이야기는 얼음처럼 미끄러워요 🦉" }, { "img": "snowman", "x": 940, "y": 620, "h": 130, "name": "몽글이", "say": "빙판 가까이는 위험해요, 제가 녹아요 🥶" }, { "img": "gingerbread", "x": 600, "y": 480, "h": 105, "name": "진저브레드", "say": "트리 아래 선물은 건드리면 안 돼요! 🎁" }, { "img": "elf_sew", "x": 400, "y": 490, "h": 115, "name": "재봉 요정", "say": "트리 장식 모자를 뜨고 있어요 🧶" }, { "img": "elf_wrap", "x": 880, "y": 480, "h": 115, "name": "포장 요정", "say": "리본은 꼭 나비 모양으로! 🎀" } ],
+      "letters": [
+        { "id": 31, "name": "하람", "wish": "board", "record": ["새로 온 전학생에게 먼저 말을 걸어줌 💚"], "story": "보드게임은 같이 하면 친구가 돼요!", "nice": true, "x": 400, "y": 660 },
+        { "id": 32, "name": "서진", "wish": "bear", "record": ["트리 장식 달기를 도움 💚", "별을 가장 높이 달았음 💚"], "story": "제가 트리 별을 달았어요! 제일 높이요!", "hint": "호호: 별을 달다가 떨어뜨려 깨 놓고, 아무도 모르게 다른 별로 바꿔치기해 놨대요.", "twist": "hidden-bad", "nice": false, "x": 560, "y": 745 },
+        { "id": 33, "name": "이안", "wish": "music", "record": ["선물 상자를 몰래 열어봄 💢", "리본을 풀어버림 💢"], "story": "산타님 죄송해요… 제가 선물을 열어봤어요.", "hint": "호호: 이안이는 선물 속 오르골이 고장 났는지 확인해서, 친구에게 새것으로 바꿔주려고 한 거예요.", "twist": "hidden-good", "nice": true, "x": 950, "y": 735 },
+        { "id": 34, "name": "소율", "wish": "scarf", "record": ["눈사람에게 목도리를 둘러줌 💚"], "story": "눈사람도 겨울엔 추울 것 같아서요.", "nice": true, "x": 1110, "y": 635 },
+        { "id": 35, "name": "건우", "wish": "robot", "record": ["눈싸움 중 친구를 밀침 💢", "사과하지 않음 💢"], "story": "로봇이 있으면 눈싸움에서도 이길 수 있죠?", "nice": false, "x": 290, "y": 560 },
+        { "id": 36, "name": "라온", "wish": "skates", "record": ["얼음판에서 넘어진 친구를 일으켜줌 💚"], "story": "이번엔 제가 친구랑 손잡고 타고 싶어요.", "nice": true, "x": 1180, "y": 770 },
+        { "id": 37, "name": "나윤", "wish": "book", "record": ["도서관에서 책을 가장 많이 빌림 💚", "독서왕 1등 💚"], "story": "전 책을 정말 좋아해요! 읽고 또 읽어요.", "hint": "호호: 책을 많이 빌린 건, 다른 친구들이 못 읽게 혼자 쌓아둔 거래요.", "twist": "hidden-bad", "nice": false, "x": 770, "y": 800 }
+      ] },
+    { "id": "s4", "stage": 4, "name": "알프스 산속 캠프", "tag": "텐트와 케이블카의 설산", "night": "img/r3d/stage4_night.png", "day": "img/r3d/stage4_day.png",
+      "fire": [765, 560], "walk": { "rect": [100, 460, 1480, 815], "blocks": [[765, 575, 150, 50], [1385, 700, 120, 50]] }, "start": [540, 760],
+      "windows": [[550, 225], [595, 225], [1150, 260], [1165, 260], [110, 500], [450, 340], [1280, 350]], "lamps": [[20, 450], [210, 725], [1160, 840], [50, 250], [270, 285], [1060, 360], [1385, 700]], "tree": null,
+      "npcs": [ { "img": "ruby", "x": 540, "y": 650, "h": 135, "name": "루비", "say": "산 위는 별이 가까워서 코가 더 반짝여요! ✨" }, { "img": "owl", "x": 360, "y": 490, "h": 105, "name": "부엉이 호호", "say": "캠프의 밤은 비밀이 많아요 🦉" }, { "img": "snowman", "x": 1000, "y": 620, "h": 130, "name": "몽글이", "say": "모닥불 너무 가까이는 안 돼요… 🥵" }, { "img": "gingerbread", "x": 650, "y": 470, "h": 105, "name": "진저브레드", "say": "냄비 속 수프가 맛있게 끓어요 🍲" }, { "img": "elf_paint", "x": 1000, "y": 470, "h": 115, "name": "페인트 요정", "say": "텐트에 눈꽃을 그려 넣을까? 🎨" }, { "img": "elf_check", "x": 1110, "y": 490, "h": 115, "name": "검수 요정", "say": "케이블카 상태 점검 완료! 🔍" } ],
+      "letters": [
+        { "id": 41, "name": "다인", "wish": "skates", "record": ["캠프에서 모닥불 불씨를 끝까지 지킴 💚"], "story": "불이 꺼지면 모두가 추워지니까요.", "nice": true, "x": 420, "y": 660 },
+        { "id": 42, "name": "우빈", "wish": "sled", "record": ["텐트 줄을 풀어놓음 💢", "밤에 소리를 지름 💢"], "story": "썰매 타고 텐트 사이를 쌩쌩 달리고 싶어요!", "nice": false, "x": 600, "y": 745 },
+        { "id": 43, "name": "수아", "wish": "music", "record": ["밤중에 몰래 텐트를 빠져나옴 💢", "엄마가 걱정하심 💢"], "story": "산타님… 저 밤에 몰래 나갔어요. 혼나도 할 말이 없어요.", "hint": "호호: 수아는 길 잃은 새끼 토끼에게 당근을 가져다주려고 나간 거예요. 곧바로 돌아왔어요.", "twist": "hidden-good", "nice": true, "x": 980, "y": 745 },
+        { "id": 44, "name": "재민", "wish": "robot", "record": ["눈 속에 빠진 친구를 구해줌 💚"], "story": "구조 로봇이 있으면 더 많이 도울 수 있어요!", "nice": true, "x": 1140, "y": 650 },
+        { "id": 45, "name": "가온", "wish": "board", "record": ["캠프 요리 당번을 맡음 💚", "수프를 맛있게 끓임 💚"], "story": "제가 끓인 수프, 다들 맛있다고 했어요!", "hint": "호호: 수프가 맛있었던 건 맞는데, 다른 친구가 끓인 수프를 자기가 끓였다고 우겼대요.", "twist": "hidden-bad", "nice": false, "x": 1280, "y": 585 },
+        { "id": 46, "name": "은서", "wish": "scarf", "record": ["강아지에게 담요를 덮어줌 💚"], "story": "추운 밤엔 강아지도 따뜻해야 해요.", "nice": true, "x": 300, "y": 570 },
+        { "id": 47, "name": "민재", "wish": "bear", "record": ["약속을 어김 💢", "거짓말을 함 💢"], "story": "곰 인형이 생기면 약속은 안 지켜도 돼요.", "nice": false, "x": 770, "y": 800 }
+      ] },
+    { "id": "s5", "stage": 5, "name": "북극 산타 마을", "tag": "오로라가 춤추는 마지막 마을", "night": "img/r3d/stage5_night.png", "day": "img/r3d/stage5_day.png",
+      "fire": [770, 555], "walk": { "rect": [60, 460, 1480, 815], "blocks": [[770, 585, 160, 50]] }, "start": [540, 760],
+      "windows": [[785, 110], [585, 210], [980, 210], [40, 300], [590, 340], [985, 340], [1380, 310]], "lamps": [[190, 650], [300, 740], [1385, 700], [115, 500], [75, 455], [1060, 405], [1310, 430]], "tree": null, "aurora": true,
+      "npcs": [ { "img": "ruby", "x": 540, "y": 650, "h": 135, "name": "루비", "say": "여기가 우리 순록 마구간이에요! 🏠" }, { "img": "owl", "x": 250, "y": 480, "h": 105, "name": "부엉이 호호", "say": "오로라가 춤추면 소원이 이루어진대요 🦉" }, { "img": "snowman", "x": 1000, "y": 620, "h": 130, "name": "몽글이", "say": "여기선 제가 제일 편해요! ☃️" }, { "img": "gingerbread", "x": 640, "y": 470, "h": 105, "name": "진저브레드", "say": "성 안 쿠키 공장도 구경해 봐요 🍪" }, { "img": "elf_mech", "x": 380, "y": 490, "h": 115, "name": "기계 요정", "say": "얼음 성의 톱니바퀴는 제가 책임져요 ⚙️" }, { "img": "elf_wrap", "x": 1130, "y": 480, "h": 115, "name": "포장 요정", "say": "마지막 날엔 리본도 특별하게! 🎀" } ],
+      "letters": [
+        { "id": 51, "name": "소리", "wish": "book", "record": ["북극곰 아기에게 책을 읽어줌 💚"], "story": "무서워하는 친구에게 책을 읽어주면 좋아해요.", "nice": true, "x": 420, "y": 660 },
+        { "id": 52, "name": "단우", "wish": "plane", "record": ["산타 마을 청소를 도움 💚", "순록 마구간을 쓸었음 💚"], "story": "저 순록들을 엄청 돌봐줬어요!", "hint": "호호: 청소하는 척하며 순록의 간식을 몰래 가져가려고 했대요.", "twist": "hidden-bad", "nice": false, "x": 600, "y": 750 },
+        { "id": 53, "name": "여울", "wish": "music", "record": ["얼음 위에서 큰 소리를 지름 💢", "야단을 맞음 💢"], "story": "산타님… 저 얼음판에서 소리 질렀어요. 깜짝 놀랐죠?", "hint": "호호: 여울이는 얼음 위에서 길을 잃은 아기 눈표범을 큰 소리로 불러서 데려왔어요.", "twist": "hidden-good", "nice": true, "x": 960, "y": 745 },
+        { "id": 54, "name": "하린", "wish": "skates", "record": ["다친 친구를 업고 병원에 감 💚"], "story": "스케이트보다 친구가 더 중요했어요.", "nice": true, "x": 1130, "y": 660 },
+        { "id": 55, "name": "이든", "wish": "robot", "record": ["오로라 쇼 줄에 새치기함 💢"], "story": "로봇은 제일 앞자리를 맡아줄 거예요!", "nice": false, "x": 1300, "y": 585 },
+        { "id": 56, "name": "보라", "wish": "plane", "record": ["산타 마을 지도를 몰래 가져감 💢", "안내소 아저씨가 찾으러 다님 💢"], "story": "산타님… 제가 지도를 가져갔어요. 정말 죄송해요.", "hint": "호호: 보라는 길 잃은 아기 순록을 마구간까지 데려다주려고 지도를 잠깐 빌렸어요.", "twist": "hidden-good", "nice": true, "x": 260, "y": 575 },
+        { "id": 57, "name": "찬희", "wish": "board", "record": ["눈 요정들에게 자기 간식을 나눠줌 💚"], "story": "나눠 먹으면 더 맛있잖아요!", "hint": "호호: 먹기 싫은 채소를 눈 요정에게 몰래 넘긴 거래요.", "twist": "hidden-bad", "nice": false, "x": 770, "y": 800 },
+        { "id": 58, "name": "마루", "wish": "bear", "record": ["아픈 동생 곁을 밤새 지킴 💚"], "story": "곰 인형을 동생에게 선물하고 싶어요.", "nice": true, "x": 1030, "y": 525 }
+      ] }
+  ]
+}
