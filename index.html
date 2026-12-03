@@ -180,6 +180,17 @@
   #hint{max-width:270px;text-wrap:pretty;animation:hintFade 1.2s 10s forwards}
   #hint:hover{opacity:1;animation:none}
   @keyframes hintFade{to{opacity:.2}}
+  /* polish v4 — legibility + HUD merge */
+  #hint{font-size:14px;line-height:1.65;max-width:310px}
+  .stages{max-width:1290px;gap:14px}
+  .stg{width:230px}.stg img{height:130px}.stg .in{font-size:15.5px;padding:10px 13px 12px}.stg b{font-size:18px}
+  .stg.lock::before{top:46px;font-size:40px}
+  .mapwrap>div{font-size:15px}
+  #bar .btn{font-size:16px}
+  #steps{font-size:14px}
+  #stealthHud{top:78px;font-size:14.5px;gap:12px;padding:7px 14px}
+  #items button{font-size:15px;white-space:nowrap}
+  #stealthHud .meter{width:96px!important;height:12px;box-shadow:inset 0 0 0 1px rgba(255,235,190,.25),0 0 8px rgba(255,200,120,.15)}
 </style>
 <canvas id="c"></canvas>
 <div id="ui"></div>

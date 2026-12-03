@@ -79,13 +79,13 @@ SCENES.delivery = {
     Y.S = { h, df, x: ROOM.fire[0] + 40, y: ROOM.fire[1] + 40, face: 1, noise: Y.penalty * 100, detect: 0, noisePeak: Y.penalty * 100, detPeak: 0, place: 0, placed: false, timer: df.timer, creaks: cand, hide: false, cloak: 0, freeze: 0, dust: 0, sock: false, state: 'play', t: 0, moving: false, sneak: false, tx: null, ty: null, wake: 0,
       actors, dog, bell: 0, watch: actors.length > 0, };
     Y.penalty = 0; Y.mode = 'stealth'; ov.innerHTML = '';
-    $('dhud').style.display = 'flex'; $('stealthHud').style.display = 'flex'; $('items').style.display = 'flex'; this.hud(); this.stealthHud(true);
+    $('dhud').style.display = 'none'; $('stealthHud').style.display = 'flex'; $('items').style.display = 'flex'; this.hud(); this.stealthHud(true);
     this.hudHint(`🚶 <b>WASD/방향키</b> 이동 · 클릭으로도 이동<br>🤫 <b>Shift</b> 살금살금 (소음↓)<br>🎁 트리 앞에서 <b>Space 꾹</b>: 선물 놓기<br>🫣 <b>C</b>: 숨기 (표시된 곳 근처)<br>↩ 놓은 뒤 <b>벽난로</b>로 돌아가면 성공`);
     toast(`🏠 ${h.kid}네 · ${diffLabel(h)} — ${df.brief}`, 5200);
   },
   stealthHud(rebuild) {
     const S = Y.S; if (!S) return;
-    if (rebuild) { $('stealthHud').innerHTML = `<span>🔊 아이 소음<span class="meter"><i id="mNoise"></i></span></span>${S.watch ? '<span>👀 발각<span class="meter"><i id="mDet" style="background:#ffb25b"></i></span></span>' : '<span style="opacity:.7">👨‍👩‍👧 어른 없음</span>'}<span>🎁 놓기<span class="meter" style="width:90px"><i id="mPlace" style="background:#ffd35b"></i></span></span>${S.df.timer ? '<span>⏳ 새벽까지 <b id="mTime"></b>s</span>' : ''}<button class="chip" data-act="sneakTog" id="sneakB">🤫 살금살금 (Shift)</button>`;
+    if (rebuild) { $('stealthHud').innerHTML = `<span style="color:#ffe2a8">🏠 ${S.h.kid}네 ${D.recipes[S.h.gift].emoji} · ${diffLabel(S.h)}</span><span>🔊 아이 소음<span class="meter"><i id="mNoise"></i></span></span>${S.watch ? '<span>👀 발각<span class="meter"><i id="mDet" style="background:#ffb25b"></i></span></span>' : '<span style="opacity:.7">👨‍👩‍👧 어른 없음</span>'}<span>🎁 놓기<span class="meter" style="width:90px"><i id="mPlace" style="background:#ffd35b"></i></span></span>${S.df.timer ? '<span>⏳ 새벽까지 <b id="mTime"></b>s</span>' : ''}<button class="chip" data-act="sneakTog" id="sneakB">🤫 살금살금 (Shift)</button>`;
       $('items').innerHTML = D.items.filter(i => i.use === 'stealth').map(i => `<button data-act="useItem" data-id="${i.id}" id="it_${i.id}">${i.emoji} ${i.name.split(' ').slice(-1)[0]} <b>x${SAVE.items[i.id] || 0}</b> <small>[${i.key}]</small></button>`).join(''); }
     const nz = $('mNoise'); if (!nz) return; nz.style.width = Math.min(100, S.noise) + '%'; nz.style.background = S.noise > 70 ? '#ff6a5a' : S.noise > 40 ? '#ffc65a' : '#8fe0a0';
     if ($('mDet')) $('mDet').style.width = Math.min(100, S.detect * 100) + '%'; $('mPlace').style.width = (S.placed ? 1 : S.place) * 100 + '%'; if ($('mTime')) $('mTime').textContent = Math.max(0, Math.ceil(S.timer));
@@ -206,6 +206,11 @@ SCENES.delivery = {
     // 도착할 집
     const h = Y.houses[Y.i]; if (h && F.dist > F.seg - 760) { const k = (F.dist - (F.seg - 760)) / 760; this.house(1750 - k * 1150, h, t); }
     const g2 = ctx.createLinearGradient(0, toScreen(0, 790)[1], 0, VH); g2.addColorStop(0, '#e6eaff'); g2.addColorStop(1, '#a9b2e6'); ctx.fillStyle = g2; ctx.beginPath(); ctx.moveTo(0, VH); for (let x = 0; x <= VW; x += 20) ctx.lineTo(x, toScreen(0, 800)[1] + Math.sin(x * .01 + F.dist * .004) * 6 * SC); ctx.lineTo(VW, VH); ctx.fill();
+    // 전경 눈 덮인 전나무 + 가로등 (깊이감)
+    for (let i = 0; i < 9; i++) { const fx = (((i * 331 - F.dist * 1.0) % (VW / SC + 300)) + (VW / SC + 300)) % (VW / SC + 300) - 120, [px, py] = toScreen(fx, 806 + (i % 3) * 16), s = (1 + (i % 3) * .22) * SC;
+      if (i % 4 === 3) { ctx.fillStyle = '#6a5a7a'; ctx.fillRect(px - 2 * s, py - 70 * s, 4 * s, 70 * s); ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(px, py - 74 * s, 34 * s, '255,210,130', .55); ctx.restore(); ctx.fillStyle = '#ffe9b0'; ctx.beginPath(); ctx.arc(px, py - 74 * s, 6 * s, 0, 7); ctx.fill(); continue; }
+      ctx.fillStyle = '#2a3a5e'; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(px - (30 - k * 7) * s, py - k * 26 * s); ctx.lineTo(px, py - (38 + k * 26) * s); ctx.lineTo(px + (30 - k * 7) * s, py - k * 26 * s); ctx.fill(); }
+      ctx.fillStyle = 'rgba(250,252,255,.85)'; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(px - (16 - k * 4) * s, py - (k * 26 + 22) * s); ctx.lineTo(px, py - (38 + k * 26) * s); ctx.lineTo(px + (16 - k * 4) * s, py - (k * 26 + 22) * s); ctx.fill(); } }
     // 별조각
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; F.stars.forEach(s => { glow(s.x, s.y, 36, '255,230,130', .6); }); ctx.restore(); ctx.font = `${30 * SC}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; F.stars.forEach(s => { const [x, y] = toScreen(s.x, s.y + Math.sin(t * 4 + s.ph) * 5); ctx.fillText('⭐', x, y); });
     // 장애물
@@ -215,7 +220,7 @@ SCENES.delivery = {
       else { ctx.save(); ctx.translate(x, y); const fl = Math.sin(t * 14 + o.ph) * .5; ctx.strokeStyle = '#f4f0ff'; ctx.lineWidth = 6 * SC; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-26 * SC, (-8 - fl * 18) * SC); ctx.quadraticCurveTo(-10 * SC, 0, 0, 0); ctx.quadraticCurveTo(10 * SC, 0, 26 * SC, (-8 - fl * 18) * SC); ctx.stroke(); ctx.fillStyle = '#f4f0ff'; ctx.beginPath(); ctx.ellipse(0, 4 * SC, 12 * SC, 9 * SC, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#ffb34a'; ctx.beginPath(); ctx.moveTo(-12 * SC, 2 * SC); ctx.lineTo(-24 * SC, 5 * SC); ctx.lineTo(-12 * SC, 8 * SC); ctx.fill(); ctx.restore(); } });
     // 썰매 + 순록 팀
     const sd = santaDef(), blink = Y.F.inv > 0 && Math.floor(t * 14) % 2 === 0, al = blink ? .35 : 1;
-    for (let k = 0; k < Y.hpMax; k++) { const sp = spr[D.reindeer[k].img], col = Math.floor(k / 2), row = k % 2, rx = Y.sx + 210 + col * 92, ry = sy + 30 + (row ? 30 : -14) + Math.sin(Y.t * 4 + k) * 7, alive = k < Y.hp;
+    for (let k = 0; k < Y.hpMax; k++) { const sp = spr[D.reindeer[k].img], col = Math.floor(k / 2), row = k % 2, rx = Y.sx + 210 + col * 104 + (row ? 46 : 0), ry = sy + 30 + (row ? 44 : -26) + Math.sin(Y.t * 4 + k) * 7, alive = k < Y.hp;
       ctx.save(); ctx.strokeStyle = 'rgba(255,225,160,.75)'; ctx.lineWidth = 2.2 * SC; const [a1, a2] = toScreen(Y.sx + 80, sy + 10), [b1, b2] = toScreen(rx - 30, ry - 40); ctx.beginPath(); ctx.moveTo(a1, a2); ctx.quadraticCurveTo((a1 + b1) / 2, (a2 + b2) / 2 + 16 * SC, b1, b2); ctx.stroke(); ctx.restore();
       drawChar(sp, rx, ry + 36, k === 0 ? 100 : 88, () => 1, { noShadow: true, rot: Math.sin(Y.t * 4 + k) * .06, alpha: alive ? al : .22 }); if (k === 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(rx + 26, ry - 28, 56, '255,80,80', .4 + Math.sin(t * 6) * .1); ctx.restore(); } }
     drawChar(spr[sd.img], Y.sx + 20, sy + 10, 118, () => 1, { noShadow: true, bob: Math.sin(Y.t * 2.4) * 2, alpha: al });
@@ -251,7 +256,10 @@ SCENES.delivery = {
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ROOM.glows.forEach(([gx, gy, gr, gc, ga], gi) => glow(gx, gy, gr * (gi < 2 ? fl : 1), gc, ga + (gi === 2 ? Math.sin(t * 3) * .05 : 0))); if (ROOM.id === 'a') for (let i = 0; i < 7; i++) glow(1370 + (i % 3) * 55, 300 + i * 38, 24, ['255,90,90', '255,230,120', '120,200,255'][i % 3], .35 + Math.sin(t * 4 + i) * .25); ctx.restore();
     // 삐걱 판자 / 숨는 곳 안내
     for (const c of S.creaks) { const d = Math.hypot(S.x - c.x, S.y - c.y); if (d < 260) { const [x, y] = toScreen(c.x, c.y); ctx.save(); ctx.strokeStyle = `rgba(255,150,120,${.35 + Math.sin(t * 5) * .2})`; ctx.setLineDash([5, 5]); ctx.lineWidth = 2.5 * SC; ctx.beginPath(); ctx.ellipse(x, y, 40 * SC, 16 * SC, 0, 0, 7); ctx.stroke(); ctx.restore(); } }
-    if (S.watch) for (const [hx, hy] of ROOM.hides) { const [x, y] = toScreen(hx, hy); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgba(120,200,255,${.1 + Math.sin(t * 2) * .03})`; ctx.strokeStyle = 'rgba(170,225,255,.28)'; ctx.lineWidth = 1.5 * SC; ctx.beginPath(); ctx.ellipse(x, y, 52 * SC, 22 * SC, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.globalCompositeOperation = 'source-over'; ctx.font = `${12 * SC}px Jua`; ctx.fillStyle = 'rgba(225,244,255,.8)'; ctx.textAlign = 'center'; ctx.fillText('C 숨기', x, y + 5 * SC); ctx.restore(); }
+    if (S.watch) for (const [hx, hy] of ROOM.hides) { const [x, y] = toScreen(hx, hy); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgba(120,200,255,${.1 + Math.sin(t * 2) * .03})`; ctx.strokeStyle = 'rgba(170,225,255,.28)'; ctx.lineWidth = 1.5 * SC; ctx.beginPath(); ctx.ellipse(x, y, 52 * SC, 22 * SC, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.globalCompositeOperation = 'source-over';
+      const bob = Math.sin(t * 3 + hx) * 3 * SC, py = y - 34 * SC + bob; ctx.fillStyle = 'rgba(40,24,64,.82)'; ctx.strokeStyle = 'rgba(190,230,255,.9)'; ctx.lineWidth = 2 * SC; ctx.beginPath(); ctx.roundRect(x - 40 * SC, py - 13 * SC, 80 * SC, 26 * SC, 13 * SC); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x - 6 * SC, py + 13 * SC); ctx.lineTo(x, py + 21 * SC); ctx.lineTo(x + 6 * SC, py + 13 * SC); ctx.fillStyle = 'rgba(40,24,64,.82)'; ctx.fill();
+      ctx.font = `${15 * SC}px Jua`; ctx.fillStyle = '#e8f6ff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🫥 C 숨기', x, py + 1 * SC); ctx.restore(); }
     // 구역 표시
     { const [fx, fy] = toScreen(...ROOM.fire), [tx, ty] = toScreen(...ROOM.tree); ctx.save(); ctx.lineWidth = 3 * SC; ctx.setLineDash([9, 7]); ctx.lineDashOffset = -t * 20; ctx.strokeStyle = S.placed ? 'rgba(255,240,140,.95)' : 'rgba(255,255,255,.3)'; ctx.beginPath(); ctx.ellipse(fx, fy, 85 * SC, 52 * SC, 0, 0, 7); ctx.stroke(); ctx.strokeStyle = !S.placed ? 'rgba(255,240,140,.95)' : 'rgba(255,255,255,.25)'; ctx.beginPath(); ctx.ellipse(tx, ty, 105 * SC, 65 * SC, 0, 0, 7); ctx.stroke(); ctx.restore(); }
     // 손전등 시야
@@ -336,7 +344,7 @@ SCENES.result = {
       <div class="row"><span>💗 잠입 (완벽 / 좋음 / 아쉬움 / 포기)</span><b>${cnt.perfect} / ${cnt.good} / ${cnt.ok} / ${cnt.fail}</b></div>
       <div class="row"><span>🎀 포장 (완벽 / 좋음 / 보통)</span><b>${wq.perfect} / ${wq.good} / ${wq.ok}</b></div>
       <div class="row"><span>💌 판정 정확도${st.twistTotal ? ` (반전 ${st.twistRight}/${st.twistTotal})` : ''}</span><b>${Math.round(acc * 100)}%</b></div>
-      <div class="row"><span>경험치 · 주문 ${nOrders}건</span><b>+${xpOrders}</b></div><div class="row"><span>경험치 · 판정 보너스</span><b>+${xpAcc}</b></div><div class="row"><span>경험치 · 포장 보너스</span><b>+${xpWrap}</b></div><div class="row"><span>경험치 · 배달 보너스 (난이도 배수)</span><b>+${xpDel}</b></div>
+      <div class="row"><span>✨ 경험치 · 주문 ${nOrders}건</span><b>+${xpOrders}</b></div><div class="row"><span>✨ 경험치 · 판정 보너스</span><b>+${xpAcc}</b></div><div class="row"><span>✨ 경험치 · 포장 보너스</span><b>+${xpWrap}</b></div><div class="row"><span>✨ 경험치 · 배달 보너스 (난이도 배수)</span><b>+${xpDel}</b></div>
       <div class="row" style="font-size:18px"><span>⭐ 총 획득</span><b>+${gain} XP</b></div>
       <div class="row"><span>🪙 별조각 (배달 ${coinDel} · 포장 ${coinWrap} · 비행 ${Y.flightCoins})</span><b>+${coinDel + coinWrap + Y.flightCoins}</b></div>
       <div style="margin-top:10px">Lv.${lvAfter} <span style="opacity:.7">(${SAVE.xp} XP)</span> · 🪙 ${SAVE.coins}</div><div class="bar"><i id="rbar" style="width:${lvPctAt(before)}%"></i></div>
