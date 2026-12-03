@@ -106,7 +106,7 @@ SCENES.workshop = {
     glow(830, 125, 190 * fl, '255,140,50', .26); glow(830, 130, 70 * fl, '255,200,100', .32); glow(1025, 130, 150, '255,230,150', .13 + Math.sin(t * 3) * .03);
     [[463, 25], [232, 60], [209, 210], [397, 265], [650, 285], [855, 300], [1271, 360], [1507, 215], [1507, 330], [165, 605], [1505, 740]].forEach(([x, y], i) => glow(x, y, 70, '255,185,90', .24 + Math.sin(t * 2 + i) * .05)); ctx.restore();
     // 휴식 구역
-    { const [rx, ry] = toScreen(140, 760); ctx.save(); ctx.fillStyle = 'rgba(255,200,140,.18)'; ctx.strokeStyle = 'rgba(255,225,170,.5)'; ctx.setLineDash([8, 7]); ctx.lineWidth = 2.5 * SC; ctx.beginPath(); ctx.ellipse(rx, ry, 150 * SC, 82 * SC, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.setLineDash([]); ctx.font = `${14 * SC}px Jua`; ctx.fillStyle = '#ffe9c0'; ctx.textAlign = 'center'; ctx.fillText('💤 휴식 구역', rx, ry + 100 * SC); ctx.restore(); }
+    { const [rx, ry] = toScreen(140, 760); ctx.save(); ctx.fillStyle = 'rgba(255,200,140,.18)'; ctx.strokeStyle = 'rgba(255,225,170,.5)'; ctx.setLineDash([8, 7]); ctx.lineWidth = 2.5 * SC; ctx.beginPath(); ctx.ellipse(rx, ry, 150 * SC, 82 * SC, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.setLineDash([]); ctx.font = `${14 * SC}px Jua`; ctx.fillStyle = '#ffe9c0'; ctx.textAlign = 'center'; ctx.fillText('💤 휴식 구역', rx, ry - 92 * SC); ctx.restore(); }
     W.orders.forEach(o => this.gift(o, t));
     const items = [];
     W.staff.forEach(s => items.push({ y: s.y, d: () => {

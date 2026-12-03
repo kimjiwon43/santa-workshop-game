@@ -198,6 +198,11 @@ SCENES.delivery = {
     ctx.drawImage(bgs.sky, OX - 20 * SC - ((F.dist * .03) % 40) * SC, OY - 10 * SC, (BG_W + 80) * SC, (BG_H + 20) * SC);
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 26; i++) { const x = (i * 197 % 1536), y = (i * 83 % 520), a = .35 + Math.sin(t * 2 + i) * .3; glow(x, y, 16, '255,240,200', Math.max(0, a * .5)); } ctx.restore();
     const gy = toScreen(0, 760)[1]; ctx.fillStyle = '#2b2f6b'; ctx.beginPath(); ctx.moveTo(0, VH); for (let x = 0; x <= VW; x += 20) ctx.lineTo(x, gy - 40 * SC + Math.sin((x + F.dist * .3 * SC) * .004) * 30 * SC + Math.sin((x + F.dist * .3 * SC) * .011) * 12 * SC); ctx.lineTo(VW, VH); ctx.fill();
+    // 먼 마을 실루엣 (시차 · 반짝이는 창문과 전나무) — 폴리시
+    { const off = F.dist * .3 * SC, base = (x) => gy - 40 * SC + Math.sin((x + off) * .004) * 30 * SC + Math.sin((x + off) * .011) * 12 * SC;
+      for (let i = 0; i < 22; i++) { const wx = ((i * 173 + 40 - off * .0 - F.dist * .3 * SC) % (VW + 200) + (VW + 200)) % (VW + 200) - 100, by2 = base(wx) + 4 * SC;
+        if (i % 3 === 0) { ctx.fillStyle = '#23275c'; const w = 30 * SC, hh = 22 * SC; ctx.fillRect(wx - w / 2, by2 - hh, w, hh); ctx.beginPath(); ctx.moveTo(wx - w * .62, by2 - hh); ctx.lineTo(wx, by2 - hh - 16 * SC); ctx.lineTo(wx + w * .62, by2 - hh); ctx.fill(); ctx.fillStyle = `rgba(255,212,120,${.7 + Math.sin(t * 2 + i) * .25})`; ctx.fillRect(wx - 5 * SC, by2 - 15 * SC, 7 * SC, 7 * SC); }
+        else { ctx.fillStyle = '#1f2456'; const h2 = (26 + (i % 4) * 8) * SC; ctx.beginPath(); ctx.moveTo(wx - 11 * SC, by2); ctx.lineTo(wx, by2 - h2); ctx.lineTo(wx + 11 * SC, by2); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.moveTo(wx - 5 * SC, by2 - h2 * .55); ctx.lineTo(wx, by2 - h2); ctx.lineTo(wx + 5 * SC, by2 - h2 * .55); ctx.fill(); } } }
     // 도착할 집
     const h = Y.houses[Y.i]; if (h && F.dist > F.seg - 760) { const k = (F.dist - (F.seg - 760)) / 760; this.house(1750 - k * 1150, h, t); }
     const g2 = ctx.createLinearGradient(0, toScreen(0, 790)[1], 0, VH); g2.addColorStop(0, '#e6eaff'); g2.addColorStop(1, '#a9b2e6'); ctx.fillStyle = g2; ctx.beginPath(); ctx.moveTo(0, VH); for (let x = 0; x <= VW; x += 20) ctx.lineTo(x, toScreen(0, 800)[1] + Math.sin(x * .01 + F.dist * .004) * 6 * SC); ctx.lineTo(VW, VH); ctx.fill();
@@ -215,6 +220,9 @@ SCENES.delivery = {
       drawChar(sp, rx, ry + 36, k === 0 ? 100 : 88, () => 1, { noShadow: true, rot: Math.sin(Y.t * 4 + k) * .06, alpha: alive ? al : .22 }); if (k === 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(rx + 26, ry - 28, 56, '255,80,80', .4 + Math.sin(t * 6) * .1); ctx.restore(); } }
     drawChar(spr[sd.img], Y.sx + 20, sy + 10, 118, () => 1, { noShadow: true, bob: Math.sin(Y.t * 2.4) * 2, alpha: al });
     drawChar(spr.sleigh, Y.sx, sy + 70, 132, () => 1, { noShadow: true, rot: Math.sin(Y.t * 2) * .03, alpha: al });
+    // 썰매 반짝 꼬리 — 폴리시
+    { const tr = Y.trail || (Y.trail = []); tr.push({ x: Y.sx - 6, y: sy + 92 + (Math.random() - .5) * 16, a: 1, r: 6 + Math.random() * 7, c: Math.random() < .5 ? '255,226,140' : '255,170,190' }); tr.forEach(p => { p.x -= (180 + 140 * Y.spd) * dt; p.a -= dt * 1.1; }); Y.trail = tr.filter(p => p.a > 0);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; Y.trail.forEach(p => glow(p.x, p.y, p.r * 2.4, p.c, p.a * .55)); ctx.restore(); }
     if (SAVE.items.shield > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(Y.sx + 70, sy + 30, 150, '140,200,255', .22 + Math.sin(t * 4) * .05); ctx.restore(); }
     sparkFx(dt); snowFx(dt, t);
     // 진행 바
@@ -322,7 +330,7 @@ SCENES.result = {
     const nextOpen = D.regions.filter(R => R.stage <= lvAfter && R.stage > lvBefore).map(R => `🗺 새 마을 열림: ${R.stage}단계 ${R.name}`);
     const hearts = houses.reduce((a, h) => a + { perfect: 3, good: 2, ok: 1, fail: 0 }[h.res], 0), max = houses.length * 3, stars = Math.max(1, Math.round(hearts / max * 5));
     RS = { lvAfter };
-    setUI(`${topbar(5)}<div id="result"><div class="sheet"><h2>🎉 ${region().name} · 오늘의 결산</h2>
+    setUI(`${topbar(5)}<div id="result"><div class="sheet"><img class="mascot" src="${(spr[santaDef().img] && spr[santaDef().img].toDataURL) ? spr[santaDef().img].toDataURL() : ''}" alt=""><h2>🎉 ${region().name} · 오늘의 결산</h2>
       <div style="text-align:center;font-size:30px" class="stars">${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}</div>
       <div class="row"><span>🎁 배달한 선물</span><b>${cnt.perfect + cnt.good + cnt.ok} / ${nOrders}개</b></div>
       <div class="row"><span>💗 잠입 (완벽 / 좋음 / 아쉬움 / 포기)</span><b>${cnt.perfect} / ${cnt.good} / ${cnt.ok} / ${cnt.fail}</b></div>
