@@ -76,6 +76,7 @@
     "5": { "label": "5단계", "title": "멍멍이 경비대", "stars": 5, "brief": "강아지가 있어요! 가까이서 소리를 내면 짖어요. 🦴 뼈다귀로 달랠 수 있어요.", "parents": 1, "diners": 0, "guest": 1, "guestAt": 18, "doorHold": 4, "dog": 1, "creaks": 5, "noiseRate": 1.25, "timer": 85, "place": 1.7, "flightGap": 0.65, "cone": 280, "pspeed": 88, "obstacles": ["cloud", "goose", "balloon", "comet", "comet"] }
   },
   "dog": { "sleep": [9, 14], "wake": [7, 10], "hearSleep": 125, "hearWake": 230, "alertRate": 0.9, "speed": 135, "distract": 9, "barkNoise": 42, "cool": 7, "callParents": 4 },
+  "cast": { "kids": [["kid", 120], ["kid_girl", 120], ["kid_boy", 120], ["kid_toddler", 100]], "parents": ["parent", "parent_mom", "parent_grandpa"], "diners": ["parent", "parent_mom"], "guest": "guest_neighbor" },
   "diffMix": { "1": [1, 1, 2], "2": [1, 2, 2, 3], "3": [2, 3, 3, 4], "4": [3, 4, 4, 5], "5": [4, 5, 5, 3] },
   "gift": { "matchMult": 1.0, "mismatchMult": 0.5 },
   "slack": { "moraleDrainSec": 70, "lowStaminaMult": 1.6, "threshold": 0.4, "chancePerSec": 0.22, "duration": [7, 11], "recoverTo": 0.6, "cookieMorale": 0.4, "snackMorale": 0.5, "talk": 0.35, "talkCd": 12, "idleRegen": 0.012 },

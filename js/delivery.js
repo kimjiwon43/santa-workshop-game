@@ -69,12 +69,12 @@ SCENES.delivery = {
   /* ---------- 잠입 ---------- */
   startStealth() {
     const h = Y.houses[Y.i], df = D.difficulty[h.diff], rnd = seeded(h.id + h.tries * 7);
-    ROOM = D.rooms[h.room];
+    ROOM = D.rooms[h.room]; const cast = D.cast, kc = cast.kids[h.id % cast.kids.length]; h.kidImg = kc[0]; h.kidH = kc[1];
     const cand = ROOM.creakCand.map(p => [rnd(), p]).sort((a, b) => a[0] - b[0]).slice(0, df.creaks).map(x => ({ x: x[1][0], y: x[1][1], cd: 0 }));
     const actors = [];
-    for (let i = 0; i < df.parents; i++) { const r = ROOM.routes[i % ROOM.routes.length]; actors.push({ k: 'parent', route: r, i: 1, x: r[0][0], y: r[0][1], ang: 0, pause: .5, sp: df.pspeed, cone: df.cone, active: true, tint: '' }); }
-    for (let i = 0; i < df.diners; i++) { const seat = ROOM.seats[i], fa = i % 2 ? Math.PI : 0; actors.push({ k: 'diner', seat, faceAng: fa, x: seat[0], y: seat[1], ang: fa, state: 'sit', t: df.dinerSit[0] + rnd() * (df.dinerSit[1] - df.dinerSit[0]) + i * 2.5, sp: df.pspeed, cone: df.cone, active: false, tint: i ? 'brightness(1.12) saturate(.7)' : '', i }); }
-    if (df.guest) actors.push({ k: 'guest', route: ROOM.guestRoute, i: 0, x: ROOM.door[0], y: ROOM.door[1], ang: 0, state: 'away', pause: 0, sp: df.pspeed * .8, cone: df.cone * 1.05, active: false, tint: 'hue-rotate(-22deg) saturate(1.35) brightness(.9)', arrive: 0 });
+    for (let i = 0; i < df.parents; i++) { const r = ROOM.routes[i % ROOM.routes.length]; actors.push({ k: 'parent', route: r, i: 1, x: r[0][0], y: r[0][1], ang: 0, pause: .5, sp: df.pspeed, cone: df.cone, active: true, tint: '', img: cast.parents[(h.id + i) % cast.parents.length] }); }
+    for (let i = 0; i < df.diners; i++) { const seat = ROOM.seats[i], fa = i % 2 ? Math.PI : 0; actors.push({ k: 'diner', seat, faceAng: fa, x: seat[0], y: seat[1], ang: fa, state: 'sit', t: df.dinerSit[0] + rnd() * (df.dinerSit[1] - df.dinerSit[0]) + i * 2.5, sp: df.pspeed, cone: df.cone, active: false, tint: '', i, img: cast.diners[(i + h.id) % cast.diners.length] }); }
+    if (df.guest) actors.push({ k: 'guest', route: ROOM.guestRoute, i: 0, x: ROOM.door[0], y: ROOM.door[1], ang: 0, state: 'away', pause: 0, sp: df.pspeed * .8, cone: df.cone * 1.05, active: false, tint: '', arrive: 0, img: cast.guest });
     const dog = df.dog ? { x: ROOM.dogBed[0], y: ROOM.dogBed[1], state: 'sleep', t: D.dog.sleep[0] + rnd() * (D.dog.sleep[1] - D.dog.sleep[0]), alert: 0, cool: 0, bark: 0, face: 1, tx: null, ty: null } : null;
     Y.S = { h, df, x: ROOM.fire[0] + 40, y: ROOM.fire[1] + 40, face: 1, noise: Y.penalty * 100, detect: 0, noisePeak: Y.penalty * 100, detPeak: 0, place: 0, placed: false, timer: df.timer, creaks: cand, hide: false, cloak: 0, freeze: 0, dust: 0, sock: false, state: 'play', t: 0, moving: false, sneak: false, tx: null, ty: null, wake: 0,
       actors, dog, bell: 0, watch: actors.length > 0, };
@@ -266,7 +266,7 @@ SCENES.delivery = {
     for (const p of S.actors) { if (!p.active) continue; const L = p.cone, half = .5, [px, py] = toScreen(p.x, p.y - 4); ctx.save(); ctx.globalCompositeOperation = 'lighter'; const gr = ctx.createRadialGradient(px, py, 0, px, py, L * SC); gr.addColorStop(0, `rgba(255,240,150,${.42 + S.detect * .3})`); gr.addColorStop(1, 'rgba(255,240,150,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(px, py); for (let k = 0; k <= 14; k++) { const a = p.ang - half + half * 2 * k / 14; ctx.lineTo(px + Math.cos(a) * L * SC, py + Math.sin(a) * L * YR * SC); } ctx.closePath(); ctx.fill(); ctx.restore(); }
     // 정렬 그리기
     const items = [];
-    items.push({ y: ROOM.kid[1] - 2, d: () => { const [kx, ky] = toScreen(ROOM.kid[0], ROOM.kid[1]), sp = spr.kid, k = 120 * SC / sp.height; ctx.save(); ctx.translate(kx, ky); ctx.rotate(S.wake ? 0 : -1.5); ctx.drawImage(sp, -sp.width * k / 2, -sp.height * k / 2, sp.width * k, sp.height * k); ctx.restore(); const nz = clamp(S.noise / 100, 0, 1); ctx.save(); ctx.font = `${(18 + nz * 10) * SC}px Jua`; ctx.fillStyle = nz > .7 ? '#ff8a7a' : '#fff'; ctx.textAlign = 'center'; ctx.fillText(S.wake ? '❗' : nz > .7 ? '😣' : '💤', kx + 10 * SC, ky - 70 * SC - Math.sin(t * 2) * 5 * SC); ctx.restore(); } });
+    items.push({ y: ROOM.kid[1] - 2, d: () => { const [kx, ky] = toScreen(ROOM.kid[0], ROOM.kid[1]), sp = spr[S.h.kidImg || 'kid'], k = (S.h.kidH || 120) * SC / sp.height; ctx.save(); ctx.translate(kx, ky); ctx.rotate(S.wake ? 0 : -1.5); ctx.drawImage(sp, -sp.width * k / 2, -sp.height * k / 2, sp.width * k, sp.height * k); ctx.restore(); const nz = clamp(S.noise / 100, 0, 1); ctx.save(); ctx.font = `${(18 + nz * 10) * SC}px Jua`; ctx.fillStyle = nz > .7 ? '#ff8a7a' : '#fff'; ctx.textAlign = 'center'; ctx.fillText(S.wake ? '❗' : nz > .7 ? '😣' : '💤', kx + 10 * SC, ky - 70 * SC - Math.sin(t * 2) * 5 * SC); ctx.restore(); } });
     this.drawActors(items, t);
     items.push({ y: S.y, d: () => { const sd = santaDef(), invis = S.hide || S.cloak > 0; drawChar(spr[sd.img], S.x, S.y, 128, rDepth, { flip: S.face < 0, bob: S.moving ? Math.abs(Math.sin(t * (S.sneak || keys.shift ? 6 : 11))) * 6 : 0, alpha: S.hide ? .3 : invis ? .45 : 1, sy: (S.sneak || keys.shift) ? .9 : 1, hl: S.cloak > 0 });
       if (!S.placed && !S.hide) { const ws = S.h.wrapSel, [gx, gy] = toScreen(S.x + 36 * S.face, S.y - 120 * rDepth(S.y)); ctx.save(); ctx.fillStyle = ws ? ws.paper.color : '#e8484f'; ctx.strokeStyle = '#fff3d8'; ctx.lineWidth = 2 * SC; ctx.beginPath(); ctx.roundRect(gx - 14 * SC, gy - 14 * SC, 28 * SC, 28 * SC, 5 * SC); ctx.fill(); ctx.stroke(); ctx.fillStyle = ws ? ws.ribbon.color : '#ffe08a'; ctx.fillRect(gx - 2.5 * SC, gy - 14 * SC, 5 * SC, 28 * SC); ctx.fillRect(gx - 14 * SC, gy - 2.5 * SC, 28 * SC, 5 * SC); ctx.restore(); } } });
@@ -287,7 +287,7 @@ SCENES.delivery = {
       if (p.k === 'guest' && (p.state === 'away' || p.state === 'enter')) return;
       items.push({ y: p.y, d: () => {
         const sit = p.k === 'diner' && p.state === 'sit', walking = !sit && !(p.pause > 0) && !(p.goto && p.goto.arr);
-        tint(p.tint, () => drawChar(spr.parent, p.x, p.y + (sit ? 8 : 0), p.k === 'guest' ? 142 : 150, rDepth, { flip: Math.cos(p.ang) < 0, sy: sit ? .86 : 1, bob: walking ? Math.abs(Math.sin(t * 6)) * 5 : 0 }));
+        tint(p.tint, () => drawChar(spr[p.img || 'parent'], p.x, p.y + (sit ? 8 : 0), p.k === 'guest' ? 142 : 150, rDepth, { flip: Math.cos(p.ang) < 0, sy: sit ? .86 : 1, bob: walking ? Math.abs(Math.sin(t * 6)) * 5 : 0 }));
         const [bx, by] = toScreen(p.x, p.y - 160 * rDepth(p.y)); ctx.save(); ctx.fillStyle = '#fff'; ctx.font = `${22 * SC}px sans-serif`; ctx.textAlign = 'center';
         if (sit) ctx.fillText(p.t < 1.4 ? '❕' : '🍽', bx, by + 6 * SC - (p.t < 1.4 ? Math.abs(Math.sin(t * 12)) * 6 : 0)); else if (p.k === 'guest') ctx.fillText('👋', bx, by); else if (p.k === 'diner' && p.state === 'look') ctx.fillText('👀', bx, by);
         ctx.restore();
