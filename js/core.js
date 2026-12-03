@@ -1,7 +1,7 @@
 // implements SPEC-001 / SPEC-004 — 공용: 데이터·세이브·그리기·조명·UI·상점·지도
 const D = {};
 const IMGS = ['santa_0', 'santa_1', 'santa_2', 'santa_3', 'santa_4', 'santa_5', 'elf_wood', 'elf_sew', 'elf_mech', 'elf_paint', 'elf_wrap', 'elf_check',
-  'ruby', 'reindeer_snow', 'reindeer_acorn', 'reindeer_star', 'snowman', 'owl', 'gingerbread', 'sleigh', 'kid', 'parent', 'kid_girl', 'kid_boy', 'kid_toddler', 'parent_mom', 'parent_grandpa', 'guest_neighbor'];
+  'ruby', 'reindeer_snow', 'reindeer_acorn', 'reindeer_star', 'snowman', 'owl', 'gingerbread', 'sleigh', 'kid', 'parent', 'kid_girl', 'kid_boy', 'kid_toddler', 'parent_mom', 'parent_grandpa', 'guest_neighbor', 'fl_ground', 'cloud_storm'];
 const spr = {}, bgs = {};
 const $ = id => document.getElementById(id);
 const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('load fail ' + src)); i.src = src; });
@@ -184,3 +184,12 @@ actions.pickStage = d => { SAVE.stage = +d.s; persist(); go('village'); };
 actions.locked = d => toast(`🔒 Lv.${d.s} 이 되면 열려요 — 경험치를 모아봐요!`);
 actions.home = () => go('title');
 actions.toMap = () => go('map');
+
+// 동글동글한 게이지 (폴리시 v6) — 디버그 바처럼 보이지 않도록 알약 모양 + 하이라이트
+function pillBar(x, y, w, h, f, col) {
+  const r = h / 2; ctx.save();
+  ctx.fillStyle = 'rgba(40,22,36,.62)'; ctx.beginPath(); ctx.roundRect(x - 1.5, y - 1.5, w + 3, h + 3, r + 1.5); ctx.fill();
+  const fw = Math.max(h, w * Math.max(0, Math.min(1, f))); ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(x, y, fw, h, r); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.roundRect(x + 1, y + 1, Math.max(0, fw - 2), h * .38, r); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,240,210,.55)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect(x - 1.5, y - 1.5, w + 3, h + 3, r + 1.5); ctx.stroke(); ctx.restore();
+}
