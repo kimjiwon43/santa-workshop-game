@@ -136,6 +136,9 @@ SCENES.workshop = {
     }
     if (W.pile) { const [sx, sy] = toScreen(1405, 470); ctx.save(); ctx.fillStyle = 'rgba(70,35,20,.85)'; ctx.beginPath(); ctx.roundRect(sx - 34 * SC, sy - 14 * SC, 68 * SC, 26 * SC, 13 * SC); ctx.fill(); ctx.fillStyle = '#ffe2a8'; ctx.font = `${15 * SC}px Jua`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🎁 x' + W.pile, sx, sy); ctx.restore(); }
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (const m of W.motes) { m.y -= m.v * dt; m.x += Math.sin(t * .7 + m.ph) * 6 * dt; if (m.y < -10) { m.y = BG_H + 10; m.x = Math.random() * BG_W; } const [sx, sy] = toScreen(m.x, m.y); ctx.fillStyle = 'rgba(255,225,160,.3)'; ctx.beginPath(); ctx.arc(sx, sy, m.r * SC, 0, 7); ctx.fill(); } ctx.restore();
+    // 공방 햇살 먼지 + 따뜻한 빛줄기 — 폴리시 v2
+    { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (const [bx, a0] of [[250, .07], [1180, .06]]) { const [sx0, sy0] = toScreen(bx, 0); const gr = ctx.createLinearGradient(sx0, sy0, sx0 + 220 * SC, sy0 + 560 * SC); gr.addColorStop(0, `rgba(255,214,150,${a0 + Math.sin(t * .8 + bx) * .015})`); gr.addColorStop(1, 'rgba(255,214,150,0)'); ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(sx0 - 60 * SC, sy0); ctx.lineTo(sx0 + 60 * SC, sy0); ctx.lineTo(sx0 + 340 * SC, sy0 + 640 * SC); ctx.lineTo(sx0 + 40 * SC, sy0 + 640 * SC); ctx.fill(); }
+      for (let i = 0; i < 28; i++) { const px = (i * 137 + Math.sin(t * .3 + i) * 40) % 1536, py = ((i * 71 - t * (8 + i % 5 * 3)) % 700 + 700) % 700 + 60; glow(px, py, 5 + i % 3 * 2, '255,230,170', .22 + Math.sin(t * 1.7 + i) * .12); } ctx.restore(); }
     sparkFx(dt); vignette(.35, '40,16,4'); if (G.bubble) drawBubble(G.bubble, dt);
   },
   gift(o, t) {

@@ -346,5 +346,8 @@ SCENES.result = {
     G.sparks.length = 0; for (let i = 0; i < 40; i++) setTimeout(() => burst(200 + Math.random() * 1100, 200 + Math.random() * 300, 10, '255,225,140', 160), i * 60);
   },
   update() {},
-  draw(dt) { const t = G.t; drawBG(bgs.sky); ctx.fillStyle = 'rgba(15,8,40,.35)'; ctx.fillRect(0, 0, VW, VH); ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 26; i++) { const sx = (i * 197 % 1536), sy = (i * 83 % 520); glow(sx, sy, 16, '255,240,200', Math.max(0, (.35 + Math.sin(t * 2 + i) * .3) * .5)); } ctx.restore(); sparkFx(dt); snowFx(dt, t); },
+  draw(dt) { const t = G.t; drawBG(bgs.sky); ctx.fillStyle = 'rgba(15,8,40,.35)'; ctx.fillRect(0, 0, VW, VH); ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 26; i++) { const sx = (i * 197 % 1536), sy = (i * 83 % 520); glow(sx, sy, 16, '255,240,200', Math.max(0, (.35 + Math.sin(t * 2 + i) * .3) * .5)); } ctx.restore(); sparkFx(dt); snowFx(dt, t);
+    // 결산 색종이 — 폴리시 v2
+    const cf = RS.cf || (RS.cf = Array.from({ length: 46 }, (_, i) => ({ x: (i * 97 % 1536), y: -((i * 53) % 700), v: 70 + i % 7 * 22, w: 6 + i % 4 * 2, c: ['#ff6b6b', '#ffd35b', '#6bd6ff', '#9bf08a', '#ff9ad5'][i % 5], ph: i })));
+    cf.forEach(p => { p.y += p.v * dt; p.x += Math.sin(t * 2 + p.ph) * 30 * dt; if (p.y > 900) p.y = -20; const [sx, sy] = toScreen(p.x, p.y); ctx.save(); ctx.translate(sx, sy); ctx.rotate(t * 3 + p.ph); ctx.fillStyle = p.c; ctx.globalAlpha = .85; ctx.fillRect(-p.w * SC / 2, -p.w * SC / 4, p.w * SC, p.w * SC / 2); ctx.restore(); }); },
 };
