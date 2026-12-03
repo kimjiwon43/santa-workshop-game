@@ -221,7 +221,7 @@ SCENES.delivery = {
     // 썰매 + 순록 팀
     const sd = santaDef(), blink = Y.F.inv > 0 && Math.floor(t * 14) % 2 === 0, al = blink ? .35 : 1;
     for (let k = 0; k < Y.hpMax; k++) { const sp = spr[D.reindeer[k].img], col = Math.floor(k / 2), row = k % 2, rx = Y.sx + 210 + col * 104 + (row ? 46 : 0), ry = sy + 30 + (row ? 44 : -26) + Math.sin(Y.t * 4 + k) * 7, alive = k < Y.hp;
-      ctx.save(); ctx.strokeStyle = 'rgba(255,225,160,.75)'; ctx.lineWidth = 2.2 * SC; const [a1, a2] = toScreen(Y.sx + 80, sy + 10), [b1, b2] = toScreen(rx - 30, ry - 40); ctx.beginPath(); ctx.moveTo(a1, a2); ctx.quadraticCurveTo((a1 + b1) / 2, (a2 + b2) / 2 + 16 * SC, b1, b2); ctx.stroke(); ctx.restore();
+      ctx.save(); ctx.strokeStyle = 'rgba(255,236,180,.95)'; ctx.lineWidth = 3.6 * SC; const [a1, a2] = toScreen(Y.sx + 80, sy + 10), [b1, b2] = toScreen(rx - 30, ry - 40); ctx.beginPath(); ctx.moveTo(a1, a2); ctx.quadraticCurveTo((a1 + b1) / 2, (a2 + b2) / 2 + 16 * SC, b1, b2); ctx.stroke(); ctx.restore();
       drawChar(sp, rx, ry + 36, k === 0 ? 100 : 88, () => 1, { noShadow: true, rot: Math.sin(Y.t * 4 + k) * .06, alpha: alive ? al : .22 }); if (k === 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(rx + 26, ry - 28, 56, '255,80,80', .4 + Math.sin(t * 6) * .1); ctx.restore(); } }
     drawChar(spr[sd.img], Y.sx + 20, sy + 10, 118, () => 1, { noShadow: true, bob: Math.sin(Y.t * 2.4) * 2, alpha: al });
     drawChar(spr.sleigh, Y.sx, sy + 70, 132, () => 1, { noShadow: true, rot: Math.sin(Y.t * 2) * .03, alpha: al });
