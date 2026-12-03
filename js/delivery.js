@@ -86,7 +86,7 @@ SCENES.delivery = {
   stealthHud(rebuild) {
     const S = Y.S; if (!S) return;
     if (rebuild) { $('stealthHud').innerHTML = `<span style="color:#ffe2a8">🏠 ${S.h.kid}네 ${D.recipes[S.h.gift].emoji} · ${diffLabel(S.h)}</span><span>🔊 아이 소음<span class="meter"><i id="mNoise"></i></span></span>${S.watch ? '<span>👀 발각<span class="meter"><i id="mDet" style="background:#ffb25b"></i></span></span>' : '<span style="opacity:.7">👨‍👩‍👧 어른 없음</span>'}<span>🎁 놓기<span class="meter" style="width:90px"><i id="mPlace" style="background:#ffd35b"></i></span></span>${S.df.timer ? '<span>⏳ 새벽까지 <b id="mTime"></b>s</span>' : ''}<button class="chip" data-act="sneakTog" id="sneakB">🤫 살금살금 (Shift)</button>`;
-      $('items').innerHTML = D.items.filter(i => i.use === 'stealth').map(i => `<button data-act="useItem" data-id="${i.id}" id="it_${i.id}">${i.emoji} ${i.name.split(' ').slice(-1)[0]} <b>x${SAVE.items[i.id] || 0}</b> <small>[${i.key}]</small></button>`).join(''); }
+      $('items').innerHTML = D.items.filter(i => i.use === 'stealth' && (SAVE.items[i.id] > 0)).map(i => `<button data-act="useItem" data-id="${i.id}" id="it_${i.id}">${i.emoji} ${i.name.split(' ').slice(-1)[0]} <b>x${SAVE.items[i.id] || 0}</b> <small>[${i.key}]</small></button>`).join(''); }
     const nz = $('mNoise'); if (!nz) return; nz.style.width = Math.min(100, S.noise) + '%'; nz.style.background = S.noise > 70 ? '#ff6a5a' : S.noise > 40 ? '#ffc65a' : '#8fe0a0';
     if ($('mDet')) $('mDet').style.width = Math.min(100, S.detect * 100) + '%'; $('mPlace').style.width = (S.placed ? 1 : S.place) * 100 + '%'; if ($('mTime')) $('mTime').textContent = Math.max(0, Math.ceil(S.timer));
     const sb = $('sneakB'); if (sb) sb.classList.toggle('on', S.sneak || keys.shift);
@@ -224,9 +224,9 @@ SCENES.delivery = {
       else { ctx.save(); ctx.translate(x, y); const fl = Math.sin(t * 14 + o.ph) * .5; ctx.strokeStyle = '#f4f0ff'; ctx.lineWidth = 6 * SC; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-26 * SC, (-8 - fl * 18) * SC); ctx.quadraticCurveTo(-10 * SC, 0, 0, 0); ctx.quadraticCurveTo(10 * SC, 0, 26 * SC, (-8 - fl * 18) * SC); ctx.stroke(); ctx.fillStyle = '#f4f0ff'; ctx.beginPath(); ctx.ellipse(0, 4 * SC, 12 * SC, 9 * SC, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#ffb34a'; ctx.beginPath(); ctx.moveTo(-12 * SC, 2 * SC); ctx.lineTo(-24 * SC, 5 * SC); ctx.lineTo(-12 * SC, 8 * SC); ctx.fill(); ctx.restore(); } });
     // 썰매 + 순록 팀
     const sd = santaDef(), blink = Y.F.inv > 0 && Math.floor(t * 14) % 2 === 0, al = blink ? .35 : 1;
-    for (let k = 0; k < Y.hpMax; k++) { const sp = spr[D.reindeer[k].img], col = Math.floor(k / 2), row = k % 2, rx = Y.sx + 210 + col * 104 + (row ? 46 : 0), ry = sy + 30 + (row ? 44 : -26) + Math.sin(Y.t * 4 + k) * 7, alive = k < Y.hp;
-      ctx.save(); ctx.strokeStyle = 'rgba(255,236,180,.95)'; ctx.lineWidth = 3.6 * SC; const [a1, a2] = toScreen(Y.sx + 80, sy + 10), [b1, b2] = toScreen(rx - 30, ry - 40); ctx.beginPath(); ctx.moveTo(a1, a2); ctx.quadraticCurveTo((a1 + b1) / 2, (a2 + b2) / 2 + 16 * SC, b1, b2); ctx.stroke(); ctx.restore();
-      drawChar(sp, rx, ry + 36, k === 0 ? 100 : 88, () => 1, { noShadow: true, rot: Math.sin(Y.t * 4 + k) * .06, alpha: alive ? al : .22 }); if (k === 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(rx + 26, ry - 28, 56, '255,80,80', .4 + Math.sin(t * 6) * .1); ctx.restore(); } }
+    for (let k = 0; k < Y.hpMax; k++) { const sp = spr[D.reindeer[k].img], col = Math.floor(k / 2), row = k % 2, rx = Y.sx + 214 + col * 116 + (row ? 52 : 0), ry = sy + 30 + (row ? 44 : -26) + Math.sin(Y.t * 4 + k) * 7, alive = k < Y.hp;
+      ctx.save(); ctx.strokeStyle = 'rgba(255,236,180,.95)'; ctx.lineWidth = 4.6 * SC; const [a1, a2] = toScreen(Y.sx + 80, sy + 10), [b1, b2] = toScreen(rx - 30, ry - 40); ctx.beginPath(); ctx.moveTo(a1, a2); ctx.quadraticCurveTo((a1 + b1) / 2, (a2 + b2) / 2 + 16 * SC, b1, b2); ctx.stroke(); ctx.restore();
+      drawChar(sp, rx, ry + 36, k === 0 ? 124 : 108, () => 1, { noShadow: true, rot: Math.sin(Y.t * 4 + k) * .06, alpha: alive ? al : .22 }); if (k === 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(rx + 26, ry - 28, 56, '255,80,80', .4 + Math.sin(t * 6) * .1); ctx.restore(); } }
     drawChar(spr[sd.img], Y.sx + 20, sy + 10, 118, () => 1, { noShadow: true, bob: Math.sin(Y.t * 2.4) * 2, alpha: al });
     drawChar(spr.sleigh, Y.sx, sy + 70, 132, () => 1, { noShadow: true, rot: Math.sin(Y.t * 2) * .03, alpha: al });
     // 썰매 반짝 꼬리 — 폴리시
@@ -345,12 +345,15 @@ SCENES.result = {
     setUI(`${topbar(5)}<div id="result"><div class="sheet"><img class="mascot" src="${(spr[santaDef().img] && spr[santaDef().img].toDataURL) ? spr[santaDef().img].toDataURL() : ''}" alt=""><h2>🎉 ${region().name} · 오늘의 결산</h2>
       <div style="text-align:center;font-size:30px" class="stars">${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}</div>
       <div class="row"><span>🎁 배달한 선물</span><b>${cnt.perfect + cnt.good + cnt.ok} / ${nOrders}개</b></div>
+      <div class="hero"><b>+${gain} XP</b><span>🪙 +${coinDel + coinWrap + Y.flightCoins} 별조각</span></div>
+      <details class="more"><summary>📋 자세히 보기</summary>
       <div class="row"><span>💗 잠입 (완벽 / 좋음 / 아쉬움 / 포기)</span><b>${cnt.perfect} / ${cnt.good} / ${cnt.ok} / ${cnt.fail}</b></div>
       <div class="row"><span>🎀 포장 (완벽 / 좋음 / 보통)</span><b>${wq.perfect} / ${wq.good} / ${wq.ok}</b></div>
       <div class="row"><span>💌 판정 정확도${st.twistTotal ? ` (반전 ${st.twistRight}/${st.twistTotal})` : ''}</span><b>${Math.round(acc * 100)}%</b></div>
       <div class="row"><span>✨ 경험치 · 주문 ${nOrders}건</span><b>+${xpOrders}</b></div><div class="row"><span>✨ 경험치 · 판정 보너스</span><b>+${xpAcc}</b></div><div class="row"><span>✨ 경험치 · 포장 보너스</span><b>+${xpWrap}</b></div><div class="row"><span>✨ 경험치 · 배달 보너스 (난이도 배수)</span><b>+${xpDel}</b></div>
       <div class="row" style="font-size:18px"><span>⭐ 총 획득</span><b>+${gain} XP</b></div>
       <div class="row"><span>🪙 별조각 (배달 ${coinDel} · 포장 ${coinWrap} · 비행 ${Y.flightCoins})</span><b>+${coinDel + coinWrap + Y.flightCoins}</b></div>
+      </details>
       <div style="margin-top:10px">Lv.${lvAfter} <span style="opacity:.7">(${SAVE.xp} XP)</span> · 🪙 ${SAVE.coins}</div><div class="bar"><i id="rbar" style="width:${lvPctAt(before)}%"></i></div>
       ${ups.length ? `<div class="lvup">🎊 레벨 업!<br>${ups.join('<br>')}${nextOpen.length ? '<br>' + nextOpen.join('<br>') : ''}</div>` : ''}
       <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap"><button class="btn hot big" data-act="toMap">🗺 지도로</button>${lvAfter >= 2 ? '<button class="btn big" data-act="shop">🛍 상점</button>' : ''}<button class="btn big" data-act="home">🏠 타이틀</button></div></div></div>`);
